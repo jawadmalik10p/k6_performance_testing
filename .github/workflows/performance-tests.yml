@@ -1,0 +1,28 @@
+name: Performance Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run load test
+        run: docker run --rm -v "${{ github.workspace }}:/scripts" -w /scripts grafana/k6:latest run tests/load-test.js
+
+      - name: Run spike test
+        run: docker run --rm -v "${{ github.workspace }}:/scripts" -w /scripts grafana/k6:latest run tests/spike-test.js
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-performance-reports
+          path: reports/
+
