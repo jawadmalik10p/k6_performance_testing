@@ -1,9 +1,12 @@
+// Shared pass/fail gates. K6 exits with a non-zero status when any threshold fails,
+// which makes these useful both locally and in CI.
 export const commonThresholds = {
   http_req_failed: ['rate<0.01'],
   http_req_duration: ['p(95)<750', 'p(99)<1500'],
   checks: ['rate>0.98'],
 };
 
+// Normal traffic profile: gradual ramp up, short steady period, then ramp down.
 export const smokeLoadProfile = {
   executor: 'ramping-vus',
   stages: [
@@ -14,6 +17,7 @@ export const smokeLoadProfile = {
   gracefulRampDown: '15s',
 };
 
+// Burst traffic profile: quickly pushes the API to a higher concurrent-user level.
 export const spikeLoadProfile = {
   executor: 'ramping-vus',
   stages: [
@@ -25,4 +29,3 @@ export const spikeLoadProfile = {
   ],
   gracefulRampDown: '15s',
 };
-

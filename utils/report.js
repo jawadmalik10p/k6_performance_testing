@@ -1,4 +1,5 @@
 function metricValue(data, metricName, path, fallback = 'n/a') {
+  // K6 summary objects are nested, so this helper safely reads optional metrics.
   const metric = data.metrics[metricName];
   if (!metric) {
     return fallback;
@@ -21,6 +22,7 @@ function formatRate(value) {
 }
 
 export function summaryText(data) {
+  // Keep the console output short enough to scan after each run.
   const durationP95 = metricValue(data, 'http_req_duration', ['values', 'p(95)']);
   const failureRate = metricValue(data, 'http_req_failed', ['values', 'rate']);
   const checkRate = metricValue(data, 'checks', ['values', 'rate']);
@@ -36,6 +38,7 @@ export function summaryText(data) {
 }
 
 export function htmlReport(data, title) {
+  // The generated HTML report is dependency-free and can be submitted with the repo.
   const startedAt = new Date().toISOString();
   const rows = [
     ['Total requests', metricValue(data, 'http_reqs', ['values', 'count'])],
@@ -84,4 +87,3 @@ export function htmlReport(data, title) {
 </body>
 </html>`;
 }
-

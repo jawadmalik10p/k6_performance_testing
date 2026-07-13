@@ -124,4 +124,4 @@ The GitHub Actions workflow in `.github/workflows/performance-tests.yml` runs bo
 - Git repository link: push this folder to GitHub or another Git host.
 - HTML report: run at least one scenario and include the generated report from `reports/`.
 - README: this file explains the folder structure, scenarios, checks, thresholds, and run commands.
-
+- Written explanation: see `WRITTEN-EXPLANATION.md` for the submission narrative.
