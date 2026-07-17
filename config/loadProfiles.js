@@ -11,10 +11,10 @@ export const smokeLoadProfile = {
   executor: 'ramping-vus',
   stages: [
     { duration: '30s', target: 5 },
-    { duration: '1m', target: 10 },
+    { duration: '60s', target: 10 },
     { duration: '30s', target: 0 },
   ],
-  gracefulRampDown: '15s',
+  gracefulRampDown: '5s',
 };
 
 // Burst traffic profile: quickly pushes the API to a higher concurrent-user level.

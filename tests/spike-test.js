@@ -3,7 +3,7 @@ import { group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { commonThresholds, spikeLoadProfile } from '../config/loadProfiles.js';
 import { BASE_URL, expectJsonResponse, pickCircular } from '../utils/http.js';
-import { htmlReport, summaryText } from '../utils/report.js';
+import {htmlReport} from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js'
 
 // SharedArray prevents every virtual user from reparsing the same JSON file.
 const posts = new SharedArray('post fixtures', () => JSON.parse(open('../data/posts.json')));
@@ -40,11 +40,8 @@ export default function () {
   sleep(0.5);
 }
 
-export function handleSummary(data) {
-  // The HTML output satisfies the assignment report requirement.
-  return {
-    stdout: summaryText(data),
-    'reports/spike-test-summary.html': htmlReport(data, 'K6 Spike Test Summary'),
-    'reports/spike-test-summary.json': JSON.stringify(data, null, 2),
-  };
+export function handleSummary(data){
+return{
+    './reports/spikeTest_report.html':htmlReport(data)
+}
 }

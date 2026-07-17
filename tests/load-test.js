@@ -3,7 +3,8 @@ import { group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { commonThresholds, smokeLoadProfile } from '../config/loadProfiles.js';
 import { BASE_URL, expectJsonResponse, pickCircular } from '../utils/http.js';
-import { htmlReport, summaryText } from '../utils/report.js';
+import {htmlReport} from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js'
+
 
 // SharedArray loads test data once per process, reducing memory work for each VU.
 const posts = new SharedArray('post fixtures', () => JSON.parse(open('../data/posts.json')));
@@ -37,11 +38,8 @@ export default function () {
   sleep(1);
 }
 
-export function handleSummary(data) {
-  // K6 calls handleSummary after the run and writes these files automatically.
-  return {
-    stdout: summaryText(data),
-    'reports/load-test-summary.html': htmlReport(data, 'K6 Load Test Summary'),
-    'reports/load-test-summary.json': JSON.stringify(data, null, 2),
-  };
+export function handleSummary(data){
+return{
+    './reports/loadTest_report.html':htmlReport(data)
+}
 }
